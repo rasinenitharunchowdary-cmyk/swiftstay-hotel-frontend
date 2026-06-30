@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { CalendarDays, Mail, Pencil, ReceiptText, Trash2, Users, X } from "lucide-react";
 
 export default function BookingList({ bookings, rooms, onEdit, onDelete }) {
   const [pendingDelete, setPendingDelete] = useState(null);
@@ -9,13 +7,10 @@ export default function BookingList({ bookings, rooms, onEdit, onDelete }) {
 
   if (!bookings.length) {
     return (
-      <div className="glass-card rounded-[1.75rem] p-8 text-center">
-        <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-emerald/10 text-emerald dark:bg-champagne/20 dark:text-champagne">
-          <ReceiptText size={25} />
-        </div>
-        <h2 className="mt-5 text-2xl font-semibold text-ink dark:text-pearl">No bookings yet</h2>
-        <p className="mt-3 text-sm leading-6 text-ink/60 dark:text-pearl/60">
-          Create a reservation and it will appear here with edit and delete controls.
+      <div className="glass-card p-8 text-center">
+        <h2 className="text-xl font-semibold text-gray-900">No bookings yet</h2>
+        <p className="mt-3 text-sm leading-6 text-gray-700">
+          Create a reservation and it will appear here.
         </p>
       </div>
     );
@@ -24,123 +19,103 @@ export default function BookingList({ bookings, rooms, onEdit, onDelete }) {
   return (
     <>
       <div className="grid gap-4">
-        {bookings.map((booking, index) => {
+        {bookings.map((booking) => {
           const room = getRoom(booking.roomId);
 
           return (
-            <motion.article
+            <article
               key={booking.id}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.04 }}
-              className="glass-card rounded-[1.5rem] p-5"
+              className="glass-card p-5"
             >
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="min-w-0">
-                  <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald dark:text-champagne">
+                  <p className="text-sm text-gray-600">
                     {room?.name || "Room unavailable"}
                   </p>
-                  <h3 className="mt-2 text-xl font-semibold text-ink dark:text-pearl">
+                  <h3 className="mt-1 text-xl font-semibold text-gray-900">
                     {booking.guestName}
                   </h3>
-                  <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink/60 dark:text-pearl/60">
-                    <span className="flex items-center gap-2">
-                      <Mail size={16} /> {booking.email}
-                    </span>
-                    <span className="flex items-center gap-2">
-                      <CalendarDays size={16} /> {booking.checkIn} to {booking.checkOut}
-                    </span>
-                    <span className="flex items-center gap-2">
-                      <Users size={16} /> {booking.guests} guests
-                    </span>
+                  <div className="mt-3 grid gap-1 text-sm text-gray-700">
+                    <span>{booking.email}</span>
+                    <span>{booking.checkIn} to {booking.checkOut}</span>
+                    <span>{booking.guests} guests</span>
                   </div>
                   {booking.notes && (
-                    <p className="mt-3 text-sm leading-6 text-ink/60 dark:text-pearl/60">{booking.notes}</p>
+                    <p className="mt-3 text-sm leading-6 text-gray-700">{booking.notes}</p>
                   )}
                 </div>
 
                 <div className="flex flex-col gap-3 sm:flex-row lg:items-center">
-                  <div className="rounded-2xl border border-ink/10 bg-white/50 px-4 py-3 text-left dark:border-white/10 dark:bg-white/10 lg:text-right">
-                    <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-ink/50 dark:text-pearl/50">
+                  <div className="rounded-md border border-gray-200 bg-white shadow-sm px-4 py-3 text-left lg:text-right">
+                    <span className="block text-xs font-medium uppercase tracking-wide text-gray-600">
                       Total
                     </span>
-                    <span className="text-xl font-bold text-ink dark:text-pearl">
+                    <span className="text-xl font-semibold text-gray-900">
                       ${(booking.total || 0).toLocaleString()}
                     </span>
                   </div>
                   <button type="button" onClick={() => onEdit(booking)} className="btn-secondary">
-                    <Pencil size={16} /> Edit
+                    Edit
                   </button>
                   <button
                     type="button"
                     onClick={() => setPendingDelete(booking)}
-                    className="btn-secondary border-clay/30 text-clay hover:border-clay hover:text-clay"
+                    className="btn-secondary border-red-200 text-red-700 hover:bg-red-50"
                   >
-                    <Trash2 size={16} /> Delete
+                    Delete
                   </button>
                 </div>
               </div>
-            </motion.article>
+            </article>
           );
         })}
       </div>
 
-      <AnimatePresence>
-        {pendingDelete && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] grid place-items-center bg-ink/60 p-4 backdrop-blur-sm"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="delete-booking-title"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 24, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.96 }}
-              className="w-full max-w-md rounded-[1.5rem] bg-pearl p-6 shadow-luxury dark:bg-ink"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="section-kicker">Confirm deletion</p>
-                  <h2 id="delete-booking-title" className="mt-2 text-2xl font-semibold text-ink dark:text-pearl">
-                    Delete this booking?
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setPendingDelete(null)}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-ink/10 text-ink dark:border-white/10 dark:text-pearl"
-                  aria-label="Close delete dialog"
-                >
-                  <X size={18} />
-                </button>
+      {pendingDelete && (
+        <div
+          className="fixed inset-0 z-[70] grid place-items-center bg-black/50 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-booking-title"
+        >
+          <div className="w-full max-w-md border border-gray-300 bg-white p-6">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="section-kicker">Confirm deletion</p>
+                <h2 id="delete-booking-title" className="mt-2 text-xl font-semibold text-gray-900">
+                  Delete this booking?
+                </h2>
               </div>
-              <p className="mt-4 text-sm leading-6 text-ink/60 dark:text-pearl/60">
-                This removes the reservation for {pendingDelete.guestName}. The action updates localStorage
-                immediately.
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <button type="button" onClick={() => setPendingDelete(null)} className="btn-secondary flex-1">
-                  Keep booking
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onDelete(pendingDelete.id);
-                    setPendingDelete(null);
-                  }}
-                  className="btn-primary flex-1 bg-clay hover:bg-clay/90 dark:bg-clay dark:text-pearl"
-                >
-                  Delete
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <button
+                type="button"
+                onClick={() => setPendingDelete(null)}
+                className="border border-gray-400 px-3 py-1 text-gray-700"
+                aria-label="Close delete dialog"
+              >
+                Close
+              </button>
+            </div>
+            <p className="mt-4 text-sm leading-6 text-gray-700">
+              This removes the reservation for {pendingDelete.guestName}.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <button type="button" onClick={() => setPendingDelete(null)} className="btn-secondary flex-1">
+                Keep booking
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onDelete(pendingDelete.id);
+                  setPendingDelete(null);
+                }}
+                className="btn-primary flex-1 bg-red-600 hover:bg-red-700"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

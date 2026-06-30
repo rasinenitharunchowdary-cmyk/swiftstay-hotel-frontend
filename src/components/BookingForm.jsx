@@ -1,6 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { motion } from "motion/react";
-import { CalendarCheck, Check, X } from "lucide-react";
 
 const createBlankBooking = (rooms) => ({
   guestName: "",
@@ -82,17 +80,17 @@ export default function BookingForm({ rooms, editingBooking, onSubmit, onCancelE
   };
 
   return (
-    <form onSubmit={handleSubmit} className="glass-card rounded-[1.75rem] p-5 sm:p-6">
+    <form onSubmit={handleSubmit} className="glass-card p-5 sm:p-6">
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="section-kicker">Booking desk</p>
-          <h2 className="mt-2 text-2xl font-semibold text-ink dark:text-pearl">
+          <p className="section-kicker">Reservation</p>
+          <h2 className="mt-2 text-xl font-semibold text-gray-900">
             {editingBooking ? "Edit booking" : "Create booking"}
           </h2>
         </div>
         {editingBooking && (
           <button type="button" onClick={onCancelEdit} className="btn-secondary">
-            <X size={17} /> Cancel edit
+            Cancel edit
           </button>
         )}
       </div>
@@ -107,7 +105,7 @@ export default function BookingForm({ rooms, editingBooking, onSubmit, onCancelE
             className="field"
             placeholder="Priya Sharma"
           />
-          {errors.guestName && <span className="text-xs font-semibold text-clay">{errors.guestName}</span>}
+          {errors.guestName && <span className="text-xs font-medium text-red-600">{errors.guestName}</span>}
         </label>
 
         <label className="grid gap-2">
@@ -120,7 +118,7 @@ export default function BookingForm({ rooms, editingBooking, onSubmit, onCancelE
             className="field"
             placeholder="guest@example.com"
           />
-          {errors.email && <span className="text-xs font-semibold text-clay">{errors.email}</span>}
+          {errors.email && <span className="text-xs font-medium text-red-600">{errors.email}</span>}
         </label>
 
         <label className="grid gap-2 sm:col-span-2">
@@ -132,19 +130,19 @@ export default function BookingForm({ rooms, editingBooking, onSubmit, onCancelE
               </option>
             ))}
           </select>
-          {errors.roomId && <span className="text-xs font-semibold text-clay">{errors.roomId}</span>}
+          {errors.roomId && <span className="text-xs font-medium text-red-600">{errors.roomId}</span>}
         </label>
 
         <label className="grid gap-2">
           <span className="label">Check-in</span>
           <input name="checkIn" type="date" value={form.checkIn} onChange={handleChange} className="field" />
-          {errors.checkIn && <span className="text-xs font-semibold text-clay">{errors.checkIn}</span>}
+          {errors.checkIn && <span className="text-xs font-medium text-red-600">{errors.checkIn}</span>}
         </label>
 
         <label className="grid gap-2">
           <span className="label">Check-out</span>
           <input name="checkOut" type="date" value={form.checkOut} onChange={handleChange} className="field" />
-          {errors.checkOut && <span className="text-xs font-semibold text-clay">{errors.checkOut}</span>}
+          {errors.checkOut && <span className="text-xs font-medium text-red-600">{errors.checkOut}</span>}
         </label>
 
         <label className="grid gap-2">
@@ -158,17 +156,15 @@ export default function BookingForm({ rooms, editingBooking, onSubmit, onCancelE
             onChange={handleChange}
             className="field"
           />
-          {errors.guests && <span className="text-xs font-semibold text-clay">{errors.guests}</span>}
+          {errors.guests && <span className="text-xs font-medium text-red-600">{errors.guests}</span>}
         </label>
 
-        <div className="rounded-2xl border border-ink/10 bg-white/50 p-4 dark:border-white/10 dark:bg-white/10">
-          <span className="label flex items-center gap-2">
-            <CalendarCheck size={16} /> Estimated stay
-          </span>
-          <p className="mt-2 text-2xl font-semibold text-ink dark:text-pearl">
+        <div className="rounded-md border border-gray-200 bg-white shadow-sm p-4">
+          <span className="label">Estimated stay</span>
+          <p className="mt-2 text-xl font-semibold text-gray-900">
             {estimatedNights || 0} nights
           </p>
-          <p className="text-sm text-ink/60 dark:text-pearl/60">
+          <p className="text-sm text-gray-700">
             {estimatedTotal ? `$${estimatedTotal.toLocaleString()} estimated total` : "Select dates to estimate"}
           </p>
         </div>
@@ -186,14 +182,9 @@ export default function BookingForm({ rooms, editingBooking, onSubmit, onCancelE
         </label>
       </div>
 
-      <motion.button
-        whileHover={{ y: -2 }}
-        whileTap={{ scale: 0.97 }}
-        type="submit"
-        className="btn-primary mt-6 w-full"
-      >
-        <Check size={18} /> {editingBooking ? "Save changes" : "Add booking"}
-      </motion.button>
+      <button type="submit" className="btn-primary mt-6 w-full">
+        {editingBooking ? "Save changes" : "Add booking"}
+      </button>
     </form>
   );
 }

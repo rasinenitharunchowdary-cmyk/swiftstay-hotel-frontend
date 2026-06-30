@@ -8,61 +8,52 @@ html {
 
 body {
   min-width: 320px;
-  background:
-    radial-gradient(circle at top left, rgba(217, 181, 111, 0.22), transparent 34rem),
-    linear-gradient(135deg, #fffaf1 0%, #f6f0e7 48%, #edf3ec 100%);
-  color: #17201b;
-}
-
-.dark body {
-  background:
-    radial-gradient(circle at top left, rgba(217, 181, 111, 0.15), transparent 34rem),
-    linear-gradient(135deg, #111816 0%, #17201b 48%, #22312b 100%);
-  color: #fffaf1;
+  background: #f7f8fb;
+  color: #222222;
 }
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
   }
 
   .section-padding {
-    @apply py-16 sm:py-20 lg:py-24;
+    @apply py-10 sm:py-14;
   }
 
   .glass-card {
-    @apply border border-white/50 bg-white/70 shadow-luxury backdrop-blur-xl dark:border-white/10 dark:bg-white/10;
+    @apply rounded-lg border border-gray-200 bg-white shadow-sm;
   }
 
   .section-title {
-    @apply text-3xl font-semibold tracking-normal text-ink dark:text-pearl sm:text-4xl;
+    @apply text-2xl font-semibold leading-tight text-gray-900 sm:text-3xl;
   }
 
   .section-kicker {
-    @apply text-sm font-semibold uppercase tracking-[0.22em] text-emerald dark:text-champagne;
+    @apply text-sm font-semibold text-blue-700;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-pearl shadow-lg shadow-ink/20 transition hover:bg-emerald focus:outline-none focus:ring-2 focus:ring-champagne focus:ring-offset-2 dark:bg-champagne dark:text-ink dark:hover:bg-pearl;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-blue-700 bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-blue-700;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 bg-white/80 px-5 py-3 text-sm font-semibold text-ink transition hover:border-emerald hover:text-emerald focus:outline-none focus:ring-2 focus:ring-champagne focus:ring-offset-2 dark:border-white/20 dark:bg-white/10 dark:text-pearl dark:hover:text-champagne;
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition hover:bg-gray-50;
   }
 
   .field {
-    @apply w-full rounded-2xl border border-ink/10 bg-white/90 px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink/40 focus:border-emerald focus:ring-4 focus:ring-emerald/10 dark:border-white/10 dark:bg-white/10 dark:text-pearl dark:placeholder:text-white/50;
+    @apply w-full rounded-md border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-100;
   }
 
   .label {
-    @apply text-sm font-semibold text-ink/75 dark:text-pearl/80;
+    @apply text-sm font-medium text-gray-700;
   }
 
   .nav-link {
-    @apply rounded-full px-4 py-2 text-sm font-semibold text-ink/70 transition hover:bg-white/70 hover:text-ink dark:text-pearl/75 dark:hover:bg-white/10 dark:hover:text-pearl;
+    @apply rounded-md px-3 py-2 text-sm font-medium text-gray-600 transition hover:bg-gray-100 hover:text-gray-900;
   }
 
   .nav-link-active {
-    @apply bg-ink text-pearl shadow-lg shadow-ink/20 dark:bg-champagne dark:text-ink;
+    @apply bg-blue-50 text-blue-700;
   }
 }

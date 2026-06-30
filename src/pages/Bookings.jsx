@@ -1,6 +1,4 @@
 import { useEffect, useMemo, useReducer } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { AlertCircle, CheckCircle2, ClipboardList } from "lucide-react";
 import BookingForm from "../components/BookingForm";
 import BookingList from "../components/BookingList";
 import PageWrapper from "../components/PageWrapper";
@@ -76,49 +74,40 @@ export default function Bookings() {
           <div className="mb-10 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
             <div>
               <p className="section-kicker">Bookings</p>
-              <h1 className="section-title mt-3">LocalStorage CRUD booking desk</h1>
-              <p className="mt-5 text-base leading-8 text-ink/70 dark:text-pearl/70">
-                Add, view, edit, and delete reservations with reducer-managed state, validation,
-                conditional messages, and persistent localStorage data.
+              <h1 className="section-title mt-3">Reservation desk</h1>
+              <p className="mt-5 text-base leading-8 text-gray-600">
+                Add, edit, and remove room reservations. Saved bookings stay on this device.
               </p>
             </div>
             <div className="grid gap-4 sm:grid-cols-3">
-              <div className="glass-card rounded-[1.5rem] p-5">
-                <ClipboardList className="text-emerald dark:text-champagne" size={24} />
-                <p className="mt-4 text-3xl font-bold text-ink dark:text-pearl">{summary.bookings}</p>
-                <p className="text-sm text-ink/60 dark:text-pearl/60">Bookings</p>
+              <div className="glass-card p-5">
+                <p className="text-3xl font-semibold text-gray-900">{summary.bookings}</p>
+                <p className="text-sm text-gray-600">Bookings</p>
               </div>
-              <div className="glass-card rounded-[1.5rem] p-5">
-                <CheckCircle2 className="text-emerald dark:text-champagne" size={24} />
-                <p className="mt-4 text-3xl font-bold text-ink dark:text-pearl">{summary.nights}</p>
-                <p className="text-sm text-ink/60 dark:text-pearl/60">Total nights</p>
+              <div className="glass-card p-5">
+                <p className="text-3xl font-semibold text-gray-900">{summary.nights}</p>
+                <p className="text-sm text-gray-600">Total nights</p>
               </div>
-              <div className="glass-card rounded-[1.5rem] p-5">
-                <AlertCircle className="text-clay" size={24} />
-                <p className="mt-4 text-3xl font-bold text-ink dark:text-pearl">
+              <div className="glass-card p-5">
+                <p className="text-3xl font-semibold text-gray-900">
                   ${summary.revenue.toLocaleString()}
                 </p>
-                <p className="text-sm text-ink/60 dark:text-pearl/60">Revenue</p>
+                <p className="text-sm text-gray-600">Revenue</p>
               </div>
             </div>
           </div>
 
-          <AnimatePresence>
-            {state.message && (
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                className={`mb-6 rounded-2xl border px-4 py-3 text-sm font-semibold ${
-                  state.message.type === "success"
-                    ? "border-emerald/25 bg-emerald/10 text-emerald dark:border-champagne/25 dark:bg-champagne/20 dark:text-champagne"
-                    : "border-clay/25 bg-clay/10 text-clay"
-                }`}
-              >
-                {state.message.text}
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {state.message && (
+            <div
+              className={`mb-6 border px-4 py-3 text-sm font-medium ${
+                state.message.type === "success"
+                  ? "border-green-200 bg-green-50 text-green-700"
+                  : "border-red-200 bg-red-50 text-red-700"
+              }`}
+            >
+              {state.message.text}
+            </div>
+          )}
 
           <div className="grid gap-8 xl:grid-cols-[0.9fr_1.1fr]">
             <BookingForm

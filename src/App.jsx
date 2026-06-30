@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
-import { AnimatePresence } from "motion/react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -19,18 +18,18 @@ function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0 });
   }, [pathname]);
 
   return null;
 }
 
-function AnimatedRoutes() {
-  const location = useLocation();
-
+export default function App() {
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
+    <div id="top" className="min-h-screen bg-white text-gray-800">
+      <Navbar />
+      <ScrollToTop />
+      <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />}>
@@ -45,16 +44,6 @@ function AnimatedRoutes() {
         <Route path="/profile" element={<Profile />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-    </AnimatePresence>
-  );
-}
-
-export default function App() {
-  return (
-    <div id="top" className="min-h-screen text-ink dark:text-pearl">
-      <Navbar />
-      <ScrollToTop />
-      <AnimatedRoutes />
       <Footer />
     </div>
   );

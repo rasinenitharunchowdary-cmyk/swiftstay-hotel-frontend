@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect } from "react";
+import { createContext, useContext } from "react";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 
 const AppContext = createContext(null);
@@ -12,7 +12,6 @@ const defaultProfile = {
   stays: 12,
   points: 4280,
   preferences: {
-    theme: "light",
     preferredRoom: "Suite",
     newsletter: true,
     quietFloor: true,
@@ -22,10 +21,6 @@ const defaultProfile = {
 
 export function AppProvider({ children }) {
   const [profile, setProfile] = useLocalStorage("swiftstay-profile", defaultProfile);
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", profile.preferences.theme === "dark");
-  }, [profile.preferences.theme]);
 
   const updateProfile = (updates) => {
     setProfile((currentProfile) => ({
@@ -44,17 +39,12 @@ export function AppProvider({ children }) {
     }));
   };
 
-  const toggleTheme = () => {
-    updatePreference("theme", profile.preferences.theme === "dark" ? "light" : "dark");
-  };
-
   return (
     <AppContext.Provider
       value={{
         profile,
         updateProfile,
         updatePreference,
-        toggleTheme,
       }}
     >
       {children}
