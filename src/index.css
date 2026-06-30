@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(217, 181, 111, 0.22), transparent 34rem),
+    linear-gradient(135deg, #fffaf1 0%, #f6f0e7 48%, #edf3ec 100%);
+  color: #17201b;
+}
+
+.dark body {
+  background:
+    radial-gradient(circle at top left, rgba(217, 181, 111, 0.15), transparent 34rem),
+    linear-gradient(135deg, #111816 0%, #17201b 48%, #22312b 100%);
+  color: #fffaf1;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .glass-card {
+    @apply border border-white/50 bg-white/70 shadow-luxury backdrop-blur-xl dark:border-white/10 dark:bg-white/10;
+  }
+
+  .section-title {
+    @apply text-3xl font-semibold tracking-normal text-ink dark:text-pearl sm:text-4xl;
+  }
+
+  .section-kicker {
+    @apply text-sm font-semibold uppercase tracking-[0.22em] text-emerald dark:text-champagne;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-pearl shadow-lg shadow-ink/20 transition hover:bg-emerald focus:outline-none focus:ring-2 focus:ring-champagne focus:ring-offset-2 dark:bg-champagne dark:text-ink dark:hover:bg-pearl;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-ink/20 bg-white/80 px-5 py-3 text-sm font-semibold text-ink transition hover:border-emerald hover:text-emerald focus:outline-none focus:ring-2 focus:ring-champagne focus:ring-offset-2 dark:border-white/20 dark:bg-white/10 dark:text-pearl dark:hover:text-champagne;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-ink/10 bg-white/90 px-4 py-3 text-sm text-ink outline-none transition placeholder:text-ink/40 focus:border-emerald focus:ring-4 focus:ring-emerald/10 dark:border-white/10 dark:bg-white/10 dark:text-pearl dark:placeholder:text-white/50;
+  }
+
+  .label {
+    @apply text-sm font-semibold text-ink/75 dark:text-pearl/80;
+  }
+
+  .nav-link {
+    @apply rounded-full px-4 py-2 text-sm font-semibold text-ink/70 transition hover:bg-white/70 hover:text-ink dark:text-pearl/75 dark:hover:bg-white/10 dark:hover:text-pearl;
+  }
+
+  .nav-link-active {
+    @apply bg-ink text-pearl shadow-lg shadow-ink/20 dark:bg-champagne dark:text-ink;
+  }
+}
